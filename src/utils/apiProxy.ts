@@ -97,6 +97,10 @@ export interface ProviderConfig {
   web_search_strategy?: string;
 }
 
+function limitModelOutput(model: string, requested: number): number {
+  return model === 'MiniMax-M4' ? Math.min(requested, 262_144) : requested;
+}
+
 function normalizeBaseUrl(url: string): string {
   if (!url) return url;
   let clean = url.replace(/\/+$/, '');
@@ -230,7 +234,7 @@ export async function sendOpenAIRequest(
   const openaiBody: OpenAIRequest = {
     model: request.model,
     messages: openaiMessages,
-    max_tokens: Math.min(request.max_tokens || 1000000, 2000000),
+    max_tokens: limitModelOutput(request.model, Math.min(request.max_tokens || 1000000, 2000000)),
     stream: request.stream || false,
     tools: anthropicToOpenAITools(request.tools),
     temperature: request.temperature,
@@ -406,7 +410,7 @@ export async function sendAnthropicRequest(
       'x-api-key': provider.api_key,
       'anthropic-version': '2023-06-01',
     },
-    body: JSON.stringify(request),
+    body: JSON.stringify({ ...request, max_tokens: limitModelOutput(request.model, request.max_tokens) }),
   });
 
   return response;

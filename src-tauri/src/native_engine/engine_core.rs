@@ -399,6 +399,8 @@ impl QueryEngine {
             }
         };
 
+        let max_tokens = super::output_limit::limit_model_output(&provider.model.id, max_tokens);
+
         let mut executor = ToolLoopExecutor::new(
             provider,
             request.messages,
