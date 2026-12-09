@@ -35,7 +35,7 @@ const KNOWN_PROVIDERS: Array<{
     { match: u => /siliconflow/i.test(u), name: 'SiliconFlow', format: 'openai', color: '#7C3AED', letter: 'S' },
     {
       match: u => /minimax/i.test(u), name: 'MiniMax', format: 'openai', color: '#FF6B35', letter: 'M',
-      defaultModels: [{ id: 'MiniMax-M1', name: 'MiniMax M1' }]
+      defaultModels: [{ id: 'MiniMax-M4', name: 'MiniMax M4' }, { id: 'MiniMax-M1', name: 'MiniMax M1' }]
     },
     {
       match: u => /generativelanguage\.googleapis|gemini/i.test(u), name: 'Google Gemini', format: 'openai', color: '#4285F4', letter: 'G',
